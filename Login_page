@@ -1,0 +1,74 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_USERS 100
+#define USERNAME_LENGTH 50
+#define PASSWORD_LENGTH 50
+
+typedef struct {
+    char username[USERNAME_LENGTH];
+    char password[PASSWORD_LENGTH];
+} User;
+
+User users[MAX_USERS];
+int user_count = 0;
+
+void authenticateUser() {
+    char input_username[USERNAME_LENGTH];
+    char input_password[PASSWORD_LENGTH];
+    int authenticated = 0;
+
+    printf("Enter username: ");
+    scanf("%s", input_username);
+    printf("Enter password: ");
+    scanf("%s", input_password);
+
+    for (int i = 0; i < user_count; i++) {
+        if (strcmp(users[i].username, input_username) == 0 && strcmp(users[i].password, input_password) == 0) {
+            authenticated = 1;
+            break;
+        }
+    }
+
+    if (authenticated) {
+        printf("Login successful! Welcome, %s!\n", input_username);
+    } else {
+        printf("Login failed! Invalid username or password.\n");
+    }
+}
+
+void registerUser() {
+    if (user_count >= MAX_USERS) {
+        printf("User limit reached. Cannot register more users.\n");
+        return;
+    }
+    printf("Register a new user\n");
+    printf("Enter username: ");
+    scanf("%s", users[user_count].username);
+    printf("Enter password: ");
+    scanf("%s", users[user_count].password);
+    user_count++;
+    printf("User registered successfully!\n");
+}
+
+int main() {
+    int choice;
+    do {
+        printf("\n1. Register\n2. Login\n3. Exit\nChoose an option: ");
+        scanf("%d", &choice);
+        switch (choice) {
+            case 1:
+                registerUser();
+                break;
+            case 2:
+                authenticateUser();
+                break;
+            case 3:
+                printf("Exiting...\n");
+                break;
+            default:
+                printf("Invalid option! Please try again.\n");
+        }
+    } while (choice != 3);
+    return 0;
+}
